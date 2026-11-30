@@ -648,13 +648,14 @@ function toggleText(contentId, btnId) {
   const content = document.getElementById(contentId);
   const btn = document.getElementById(btnId);
   
-  if (content.style.maxHeight === '40px') {
-    content.style.maxHeight = '1000px'; // 展开时给个足够大的高度
-    btn.innerText = '[ 收起 ▲ ]';
-  } else {
-    // 否则就收起
+  // 直接判断按钮现在的文字，如果写着收起，就收起来
+  if (btn.innerText.includes('收起')) {
     content.style.maxHeight = '40px';
     btn.innerText = '[ 展开 ▼ ]';
+  } else {
+    // 否则就展开，给 2000px 足够容纳所有字
+    content.style.maxHeight = '2000px';
+    btn.innerText = '[ 收起 ▲ ]';
   }
 }
 </script>
