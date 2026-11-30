@@ -158,8 +158,8 @@ body {
     <div class="album-section">
       <div class="album-details">
         <div class="album-header">
-          <span>▼-那最初的构成你我的缘点-
-            <span style="font-size: 12px; color: #888888; line-height: 1.6; padding-top: 2px; display: block; font-weight: normal;">主线剧情：（短发简称为A，长发简称为B）<br><br>
+            <span id="text-content-1" style="font-size: 12px; color: #888888; line-height: 1.6; padding-top: 2px; display: block; font-weight: normal; max-height: 40px; overflow: hidden; transition: max-height 0.3s ease;">
+            主线剧情：（短发简称为A，长发简称为B）<br><br>
 骗子 A 与逃亡者 B。两人被卷入了一场游戏。
 在游戏途中，B 发现 A 正是曾经骗走自己钱财的那个骗子。于是，两人展开了一场带着些许讽刺意味的“愉快”对话。<br><br>
 
@@ -641,6 +641,21 @@ window.addEventListener('load', () => {
     }
   });
 });
+
+/* ===== 文字折叠 ===== */
+function toggleText(contentId, btnId) {
+  const content = document.getElementById(contentId);
+  const btn = document.getElementById(btnId);
+  
+  if (content.style.maxHeight === '40px') {
+    content.style.maxHeight = '1000px'; // 展开时给个足够大的高度
+    btn.innerText = '[ 收起 ▲ ]';
+  } else {
+    // 否则就收起
+    content.style.maxHeight = '40px';
+    btn.innerText = '[ 展开 ▼ ]';
+  }
+}
 </script>
 </body>
 </html>
