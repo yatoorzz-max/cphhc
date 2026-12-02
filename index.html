@@ -80,7 +80,7 @@ body {
   line-height: 1;
 }
 
-/* 灯箱样式 */
+/* 👇 全屏黑底灯箱（修复相册1透白底的问题） */
 #lightbox { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); display: none; z-index: 99999; touch-action: none; overscroll-behavior: contain; overflow: hidden; }
 #lightbox-track { display: flex; width: 100%; height: 100vh; will-change: transform; position: absolute; top: 0; left: 0; z-index: 1; }
 .lightbox-slide { width: 100%; height: 100vh; display: flex; align-items: center; justify-content: center; box-sizing: border-box; flex: 0 0 100%; padding: 40px 0 60px 0; }
@@ -105,16 +105,13 @@ body {
 <body>
 <!-- ===========首页=============== -->
 <div id="home-page">
-  <div class="home-avatar">
-    <img src="https://t.tutu.to/img/1MNw" alt="头像">
-  </div>
+  <div class="home-avatar"><img src="https://t.tutu.to/img/1MNw" alt="头像"></div>
   <div class="home-subtitle">
     <span style="font-weight: bold; display: block; margin-bottom: 4px;">▇ 出身▇</span>
     TRPG模组《雨降らしの蝶》normal·全魔改版<br>
     ↑为以上模组中的HO3×HO4组成的PC产品<br>
     所携带的内容与PNG全由俩位PC的PL的演绎、捏造、口嗨<br>
     有log节选无模组内剧透 请放心食用<br>
-
   </div>
   
   <div class="menu-grid">
@@ -137,131 +134,105 @@ body {
 
 <!-- ============图册目录 ================= -->
 <div id="gallery-page" class="detail-page">
-  <!-- 这里是让标题和文字一起当返回键 -->
   <div class="page-header" onclick="showPage('home-page')">
     <span class="back-icon">＜</span>
-     <!-- ↑嗯对这里 -->
-    <div style="font-size: 12px; color: #888888; line-height: 1.6; padding-top: 2px;">
-     <!-- ↑这里是 额 缩小返回键和颜色-->
-      ←这是一个返回键。
-    </div>
+    <div style="font-size: 12px; color: #888888; line-height: 1.6; padding-top: 2px;">←这是一个返回键。</div>
   </div>
   
-  <p style="font-size: 14px; color: #888888; margin-bottom: 16px;">前后顺序有意义＝想看哪套衣服程度<br>
-如诺您对故事有个人偏爱，可以完全不用看顺序随意绘制与解读，我相当爱看这个。<br>
+  <p style="font-size: 14px; color: #888888; margin-bottom: 16px;">前后顺序有意义＝想看哪套衣服程度<br>如诺您对故事有个人偏爱，可以完全不用看顺序随意绘制与解读，我相当爱看这个。</p>
   
- <!-- 相册 1 -->
-<div class="album-section">
-  <div class="album-header" style="display: block;">
-    <div style="font-size: 16px; font-weight: bold; color: #111111; margin-bottom: 6px;">▼-那最初的构成你我的缘点-</div>
-    
-    <!-- 👇 紫色三角现在嵌在文字最后面 -->
-    <div class="text-container" id="text-content-1">
-      四月一日一期×狭雾有江<br>※无浪漫倾向 左右无意义<br>※可以当作同人般随意解读/绘制🥢🥢<br>（短发简称为A，长发简称为B）<br><br>骗子 A 与逃亡者 B。两人被卷入了一场游戏。在游戏途中，B 发现 A 正是曾经骗走自己钱财的那个骗子。于是，两人展开了一场带着些许讽刺意味的“愉快”对话。<br><br>后续在游戏过程中，两人几乎总是一起行动。不过，其实是A单方面缠着 B 。<br><br>最后，B 在游戏中被 A 杀死。A 成功逃出了游戏，但他的精神却永远被困在了游戏之中。 ——END
-      <span class="text-toggle-btn" id="text-btn-1" onclick="toggleText('text-content-1', 'text-btn-1')">▼</span>
+  <div class="album-list">
+  
+    <!-- 相册 1 -->
+    <div class="album-section">
+      <div class="album-header" style="display: block;">
+        <div style="font-size: 16px; font-weight: bold; color: #111111; margin-bottom: 6px;">▼-那最初的构成你我的缘点-</div>
+        
+        <div class="text-container" id="text-content-1">
+          四月一日一期×狭雾有江<br>※无浪漫倾向 左右无意义<br>※可以当作同人般随意解读/绘制🥢🥢<br>（短发简称为A，长发简称为B）<br><br>骗子 A 与逃亡者 B。两人被卷入了一场游戏。在游戏途中，B 发现 A 正是曾经骗走自己钱财的那个骗子。于是，两人展开了一场带着些许讽刺意味的“愉快”对话。<br><br>后续在游戏过程中，两人几乎总是一起行动。不过，其实是A单方面缠着 B 。<br><br>最后，B 在游戏中被 A 杀死。A 成功逃出了游戏，但他的精神却永远被困在了游戏之中。 ——END
+          <span class="text-toggle-btn" id="text-btn-1" onclick="toggleText('text-content-1', 'text-btn-1')">▼</span>
+        </div>
+      </div>
+
+      <div class="album-preview" id="content-1" style="margin-top: 12px;">
+        <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/Bv2K', this)"><img src="https://t.tutu.to/img/Bv2K"></div>
+        <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/TcjV', this)"><img src="https://t.tutu.to/img/TcjV"></div>
+        <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/5caK', this)"><img src="https://t.tutu.to/img/5caK"></div>
+        <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/1dem', this)"><img src="https://t.tutu.to/img/1dem"></div>
+        <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/1fSt', this)"><img src="https://t.tutu.to/img/1fSt"></div>
+        <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/7VnT', this)"><img src="https://t.tutu.to/img/7VnT"></div>
+        <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/Hvbk', this)"><img src="https://t.tutu.to/img/Hvbk"></div>
+        <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/jbG0', this)"><img src="https://t.tutu.to/img/jbG0"></div>
+        <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/aSUZ', this)"><img src="https://t.tutu.to/img/aSUZ"></div>
+        <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/ATDY', this)"><img src="https://t.tutu.to/img/ATDY"></div>
+        <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/FpTw', this)"><img src="https://t.tutu.to/img/FpTw"></div>
+        <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/VJjl', this)"><img src="https://t.tutu.to/img/VJjl"></div>
+      </div>
+
+      <div id="btn-1" style="text-align: center; font-size: 12px; color: #aaaaaa; margin: 16px; padding-top: 12px; border-top: 1px dashed #dddddd; cursor: pointer; -webkit-tap-highlight-color: transparent;" onclick="toggleAlbum('content-1', 'btn-1')">
+        ▼展开🐭
+      </div>
     </div>
-  </div>
-
-  <div class="album-preview" id="content-1" style="margin-top: 12px;">
-    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/Bv2K', this)"><img src="https://t.tutu.to/img/Bv2K"></div>
-    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/TcjV', this)"><img src="https://t.tutu.to/img/TcjV"></div>
-    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/5caK', this)"><img src="https://t.tutu.to/img/5caK"></div>
-    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/1dem', this)"><img src="https://t.tutu.to/img/1dem"></div>
-    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/1fSt', this)"><img src="https://t.tutu.to/img/1fSt"></div>
-    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/7VnT', this)"><img src="https://t.tutu.to/img/7VnT"></div>
-    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/Hvbk', this)"><img src="https://t.tutu.to/img/Hvbk"></div>
-    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/jbG0', this)"><img src="https://t.tutu.to/img/jbG0"></div>
-    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/aSUZ', this)"><img src="https://t.tutu.to/img/aSUZ"></div>
-    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/ATDY', this)"><img src="https://t.tutu.to/img/ATDY"></div>
-    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/FpTw', this)"><img src="https://t.tutu.to/img/FpTw"></div>
-    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/VJjl', this)"><img src="https://t.tutu.to/img/VJjl"></div>
-  </div>
-
-  <!-- 底部开关（还是保留这个，因为图片超过3张） -->
-  <div id="btn-1" style="text-align: center; font-size: 12px; color: #aaaaaa; margin: 16px; padding-top: 12px; border-top: 1px dashed #dddddd; cursor: pointer; -webkit-tap-highlight-color: transparent;" onclick="toggleAlbum('content-1', 'btn-1')">
-    ▼展开🐭
-  </div>
-</div>
     </div>
+        <!-- 相册 2：服设参考 -->
+    <div class="album-section">
+      <div class="album-header">
+        <span>▼ 服设参考
+          <span style="font-size: 12px; color: #888888; line-height: 1.6; padding-top: 2px; display: block; font-weight: normal;">这里怎么裂开了雾草算了不管了</span>
+        </span>
+      </div>
 
+      <div class="album-preview" id="content-2" style="margin-top: 12px;">
+        <div class="preview-box" onclick="openLightbox('images/IMG_2845.PNG', this)"><img src="images/IMG_2845.PNG"></div>
+        <div class="preview-box" onclick="openLightbox('images/IMG_2653.PNG', this)"><img src="images/IMG_2653.PNG"></div>
+        <div class="preview-box" onclick="openLightbox('images/Image_1794784584944_715.png', this)"><img src="images/Image_1794784584944_715.png"></div>
+        <div class="preview-box" onclick="openLightbox('images/IMG_2792.PNG', this)"><img src="images/IMG_2792.PNG"></div>
+        <div class="preview-box" onclick="openLightbox('images/IMG_2797.PNG', this)"><img src="images/IMG_2797.PNG"></div>
+        <div class="preview-box" onclick="openLightbox('images/Image_1790545258138_246.png', this)"><img src="images/Image_1790545258138_246.png"></div>
+      </div>
+
+      <div id="btn-2" style="text-align: center; font-size: 12px; color: #aaaaaa; margin: 16px; padding-top: 12px; border-top: 1px dashed #dddddd; cursor: pointer; -webkit-tap-highlight-color: transparent;" onclick="toggleAlbum('content-2', 'btn-2')">
+        ▼展开🐭
+      </div>
+    </div>
   </div> 
 </div> 
 
 <!-- ====== 文字页 ========= -->
 <div id="text-page" class="detail-page">
+  <div class="page-header" onclick="showPage('home-page')">
+    <span class="back-icon">＜</span>
+    <span class="page-title">角色文字设定</span>
+  </div>
+  <p style="font-size: 14px; color: #888888; margin-bottom: 16px;">点击下方小标题查看详细内容：</p>
   
-<div class="page-header" onclick="showPage('home-page')">
-  <span class="back-icon">＜</span>
-  <span class="page-title">角色文字设定</span>
-</div>
-   <p style="font-size: 14px; color: #888888; margin-bottom: 16px;">点击下方小标题查看详细内容：</p>
-  
-  <div class="text-list-item" onclick="showPage('text-detail-1')"><div><div class="text-list-title">狭雾有江</div>
-  <div class="text-list-desc">角色设定</div></div><div class="text-list-arrow">›</div></div>
-  
+  <div class="text-list-item" onclick="showPage('text-detail-1')"><div><div class="text-list-title">狭雾有江</div><div class="text-list-desc">角色设定</div></div><div class="text-list-arrow">›</div></div>
   <div class="text-list-item" onclick="showPage('text-detail-2')"><div><div class="text-list-title">四月一日一期</div><div class="text-list-desc">角色设定</div></div><div class="text-list-arrow">›</div></div>
-  
   <div class="text-list-item" onclick="showPage('text-detail-3')"><div><div class="text-list-title">相处模式</div><div class="text-list-desc">看不看其实无所谓</div></div><div class="text-list-arrow">›</div></div>
-  
   <div class="text-list-item" onclick="showPage('text-detail-4')"><div><div class="text-list-title">主线故事</div><div class="text-list-desc">还会回到那里吗？你我的身边。</div></div><div class="text-list-arrow">›</div></div>
 </div> 
+
 <!-- 文字子详情页 -->
 <div id="text-detail-1" class="detail-page">
-  <div class="page-header" onclick="showPage('text-page')">
-  <span class="back-icon">＜</span>
-  <span class="page-title">狭雾有江</span>
-</div>
-  <div class="text-box">
-狭雾有江（鸟）24岁 178cm 德日混血<br><br>
-出生于复杂的贵族杀手家庭，具有家族遗传性精神障碍，喜欢打理外貌且有一定程度的强迫-洁癖。(伪)高功能反社会人格障碍。几乎没有同理心的概念，对世界上大多数事物的态度是无聊与不在乎。解离，阴晴不定，对不感兴趣的事基本没有耐心的及时行乐主义，恶趣味，好奇心。喜爱看到人真实、难堪的一面。<br><br>
-表情多见面无表情、小幅度皱眉、眯眼睛微笑。masking或者说拟人很在行，也能笑得很平和温柔，笑脸很大的时候都会带点好整以暇/恶劣感。<br><br>
-对待亲密关系…不，准确来说是人与人的关系（特指与相方时）具有一定的空虚感，常常处于观察、凝视、打量的状态，在相处时相当自信与潜藏着的得寸进尺、试探。存在较高的责任感，并不想让自己的生命为任何人负责，却会在长期习惯的驱使下将对方融入到自己的生命当中。习惯，一个可怕的词，正所谓巴甫洛夫和狗的条件反射。<br><br>
-  </div>
+  <div class="page-header" onclick="showPage('text-page')"><span class="back-icon">＜</span><span class="page-title">狭雾有江</span></div>
+  <div class="text-box">狭雾有江（鸟）24岁 178cm 德日混血<br><br>出生于复杂的贵族杀手家庭，具有家族遗传性精神障碍，喜欢打理外貌且有一定程度的强迫-洁癖。(伪)高功能反社会人格障碍。几乎没有同理心的概念，对世界上大多数事物的态度是无聊与不在乎。解离，阴晴不定，对不感兴趣的事基本没有耐心的及时行乐主义，恶趣味，好奇心。喜爱看到人真实、难堪的一面。<br><br>表情多见面无表情、小幅度皱眉、眯眼睛微笑。masking或者说拟人很在行，也能笑得很平和温柔，笑脸很大的时候都会带点好整以暇/恶劣感。<br><br>对待亲密关系…不，准确来说是人与人的关系（特指与相方时）具有一定的空虚感，常常处于观察、凝视、打量的状态，在相处时相当自信与潜藏着的得寸进尺、试探。存在较高的责任感，并不想让自己的生命为任何人负责，却会在长期习惯的驱使下将对方融入到自己的生命当中。习惯，一个可怕的词，正所谓巴甫洛夫和狗的条件反射。<br><br></div>
 </div>
 
 <div id="text-detail-2" class="detail-page">
-  <div class="page-header" onclick="showPage('text-page')">
-  <span class="back-icon">＜</span>
-  <span class="page-title">四月一日一期</span>
-</div>
-  <div class="text-box">
-  四月一日一期（鼠）24岁 174cm 日本人<br><br>
-  欺诈师、诈骗犯，伪装得很好很常识人的反社会类型人。需要通过对另一个（在意的）人的痛苦、羞辱、恐惧、受控制或受折磨中映射出自己的存在来证明自己，反之被这样做也可以，爱也算。在对人不感兴趣后会抛弃得很彻底，甚至被缠上的话会无情地解决掉对方。<br><br>
-  （在与相方相遇前，多数为施虐方）<br><br>
-  微表情算丰富的一类很多变，内心常常飘忽不定，吐槽役，角色底色是自大的傲慢的虽然表现的不明显但会将目标拉进自己的理想国玩过家家一般闹剧的人，微妙的无视忽视对方的需求只做自己想做的事。<br><br>
-  在进入亲密关系建立感情连接时（特指所有），相当地乐意为相方付出与付出自己并以此获得自己想要的，被相方当成狗、玩具、私有物都无所谓，期间相当的忠心、私心、贴心，具有一定个人戏剧性色彩。恐惧无法被填补的空缺存在，出现这样的情况就会变得判若两人，沉默、死寂、难以忍受现状，不惜一切代价寻找突破口，毋庸置疑，哪怕是生命。<br><br>
-  </div>
+  <div class="page-header" onclick="showPage('text-page')"><span class="back-icon">＜</span><span class="page-title">四月一日一期</span></div>
+  <div class="text-box">四月一日一期（鼠）24岁 174cm 日本人<br><br>欺诈师、诈骗犯，伪装得很好很常识人的反社会类型人。需要通过对另一个（在意的）人的痛苦、羞辱、恐惧、受控制或受折磨中映射出自己的存在来证明自己，反之被这样做也可以，爱也算。在对人不感兴趣后会抛弃得很彻底，甚至被缠上的话会无情地解决掉对方。<br><br>（在与相方相遇前，多数为施虐方）<br><br>微表情算丰富的一类很多变，内心常常飘忽不定，吐槽役，角色底色是自大的傲慢的虽然表现的不明显但会将目标拉进自己的理想国玩过家家一般闹剧的人，微妙的无视忽视对方的需求只做自己想做的事。<br><br>在进入亲密关系建立感情连接时（特指所有），相当地乐意为相方付出与付出自己并以此获得自己想要的，被相方当成狗、玩具、私有物都无所谓，期间相当的忠心、私心、贴心，具有一定个人戏剧性色彩。恐惧无法被填补的空缺存在，出现这样的情况就会变得判若两人，沉默、死寂、难以忍受现状，不惜一切代价寻找突破口，毋庸置疑，哪怕是生命。<br><br></div>
 </div>
 
 <div id="text-detail-3" class="detail-page">
- <div class="page-header" onclick="showPage('text-page')">
-  <span class="back-icon">＜</span>
-  <span class="page-title">相处模式</span>
-</div>
-  <div class="text-box">
-    <span style="font-weight: bold; color: #333333;">▼相处关系——：</span><br>
-    这俩位属于是不做什么只是待在对方身边的关系，仅此而已。没有过多存在的关系，没有过多询问的话语，仅仅是对方还没离开这里所以自己也还待着。<br><br>
-    ——习惯。一个既不轻又不重的词。在无意间，在下意识中，因为某些东西而潜移默化改变自己维持已久的习性，就像人类学习自己的母语一般，有些字有些词不需要特地学习却懂得如何将其读出。<br><br>
-    世界上的人太多了，多到就算你我分离开也显得不痛不痒甚至毫无察觉，但是、但是。我知道你也是如此孤独所以，我知道你只会回到这里，欢迎回家。<br><br><br>
-    
-    <span style="font-weight: bold; color: #333333;">▼相处方式——：</span><br>
-    <span style="font-size: 13px; color: #999999; display: block; margin-bottom: 8px;">A是4 B是5</span>
-   <span style="font-weight: bold;">【A】</span>：经常逗弄<span style="font-weight: bold;">【B】</span>，或是黏着<span style="font-weight: bold;">【B】</span>。对<span style="font-weight: bold;">【B】</span>可以毫不吝惜地低声说出那种沉重与轻浮并存的甜言蜜语。对于献出自己毫无犹豫，哪怕身心全都变成<span style="font-weight: bold;">【B】</span>的东西，被利用也好、被玩弄也好、被施加暴力也好，全都无所谓。甚至还期望着被那样对待。其目的只在引出<span style="font-weight: bold;">【B】</span>的反应，借此满足自身的需求。<br><br>
-   <span style="font-weight: bold;">【B】</span>：将<span style="font-weight: bold;">【A】</span>当成是偶尔给予回应就会回馈可爱礼物的自动贩卖机。将<span style="font-weight: bold;">【A】</span>视为玩具或人偶，喜欢用仿佛要将全身包裹起来、从各个方向围拢般的独占性抱法。不认为自己对待<span style="font-weight: bold;">【A】</span>的方式是一种暴力，虽然偶尔自己的动作显得粗暴，但对于<span style="font-weight: bold;">【B】</span>，更像是一种理解对方所求并满足对方需求的心态。
-  </div>
+  <div class="page-header" onclick="showPage('text-page')"><span class="back-icon">＜</span><span class="page-title">相处模式</span></div>
+  <div class="text-box"><span style="font-weight: bold; color: #333333;">▼相处关系——：</span><br>这俩位属于是不做什么只是待在对方身边的关系，仅此而已。没有过多存在的关系，没有过多询问的话语，仅仅是对方还没离开这里所以自己也还待着。<br><br>——习惯。一个既不轻又不重的词。在无意间，在下意识中，因为某些东西而潜移默化改变自己维持已久的习性，就像人类学习自己的母语一般，有些字有些词不需要特地学习却懂得如何将其读出。<br><br>世界上的人太多了，多到就算你我分离开也显得不痛不痒甚至毫无察觉，但是、但是。我知道你也是如此孤独所以，我知道你只会回到这里，欢迎回家。<br><br><br><span style="font-weight: bold; color: #333333;">▼相处方式——：</span><br><span style="font-size: 13px; color: #999999; display: block; margin-bottom: 8px;">A是4 B是5</span><span style="font-weight: bold;">【A】</span>：经常逗弄<span style="font-weight: bold;">【B】</span>，或是黏着<span style="font-weight: bold;">【B】</span>。对<span style="font-weight: bold;">【B】</span>可以毫不吝惜地低声说出那种沉重与轻浮并存的甜言蜜语。对于献出自己毫无犹豫，哪怕身心全都变成<span style="font-weight: bold;">【B】</span>的东西，被利用也好、被玩弄也好、被施加暴力也好，全都无所谓。甚至还期望着被那样对待。其目的只在引出<span style="font-weight: bold;">【B】</span>的反应，借此满足自身的需求。<br><br><span style="font-weight: bold;">【B】</span>：将<span style="font-weight: bold;">【A】</span>当成是偶尔给予回应就会回馈可爱礼物的自动贩卖机。将<span style="font-weight: bold;">【A】</span>视为玩具或人偶，喜欢用仿佛要将全身包裹起来、从各个方向围拢般的独占性抱法。不认为自己对待<span style="font-weight: bold;">【A】</span>的方式是一种暴力，虽然偶尔自己的动作显得粗暴，但对于<span style="font-weight: bold;">【B】</span>，更像是一种理解对方所求并满足对方需求的心态。</div>
 </div>
 
 <div id="text-detail-4" class="detail-page">
-  <div class="page-header" onclick="showPage('text-page')">
-  <span class="back-icon">＜</span>
-  <span class="page-title">主线故事</span>
+  <div class="page-header" onclick="showPage('text-page')"><span class="back-icon">＜</span><span class="page-title">主线故事</span></div>
+  <div class="text-box"><br>编的太难看了之后再接再厉，但是先放点文字做测试<br></div>
 </div>
-  <div class="text-box">
-<br>编的太难看了之后再接再厉，但是先放点文字做测试<br>
-  </div>
-</div>
-
-<!-- ======== 灯箱（修改了顶部排版） ======== -->
+<!-- ======== 灯箱（必须独立在外层，保证纯黑底色） ======== -->
 <div id="lightbox">
   <div id="lightbox-top-bar">
     <div id="lightbox-counter">1 / 1</div>
@@ -272,11 +243,11 @@ body {
       <div id="lightbox-close" onclick="closeLightbox()">✕</div>
     </div>
   </div>
-  
   <div id="lightbox-track"></div>
   <div id="lightbox-thumbnails"></div>
   <div id="lightbox-grid-view"></div>
 </div>
+
 <script>
 const allPages = ['home-page', 'gallery-page', 'text-page', 'text-detail-1', 'text-detail-2', 'text-detail-3', 'text-detail-4'];
 let currentAlbum = [], currentIndex = 0;
@@ -339,7 +310,6 @@ window.onpopstate = function (event) {
     document.getElementById('home-page').style.display = 'block';
   }
 };
-
 function openLightbox(src, element) {
   let galleryContainer = element.closest('.album-preview') || element.closest('.album-list');
   const allImages = Array.from(galleryContainer.querySelectorAll('img'));
@@ -448,13 +418,12 @@ function toggleGridView() {
 
 gridViewEl.addEventListener('click', (e) => { if (e.target === gridViewEl) toggleGridView(); });
 
-/* ===== 需求1：点击空白处退出灯箱 ===== */
+/* ===== 点击空白处退出灯箱 ===== */
 lb.addEventListener('click', e => {
   if (e.target === lb || (e.target.classList.contains('lightbox-slide'))) {
     if (!isDragging) closeLightbox();
   }
 });
-
 lb.addEventListener('pointerdown', e => {
   if (!lightboxOpen || e.target.closest('#lightbox-thumbnails') || e.target.closest('#lightbox-top-bar') || e.target.closest('#lightbox-grid-view')) return;
   e.preventDefault();
@@ -467,7 +436,6 @@ lb.addEventListener('pointerdown', e => {
     startTx = imageX; startTy = imageY;
     lbTrack.style.transition = 'none';
 
-    // 双击处理
     const now = Date.now();
     if (now - lastTap < 300) {
       const img = getCurrentImg();
@@ -584,11 +552,9 @@ function toggleAlbum(contentId, btnId) {
   const isHidden = boxes.length > 3 && boxes[3].style.display === 'none';
   
   if (isHidden) {
-    // 展开：显示全部
     boxes.forEach(box => box.style.display = 'block');
     btn.innerText = '▲收起🐭'; 
   } else {
-    // 收起：只留前 3 张
     boxes.forEach((box, index) => {
       if (index >= 3) box.style.display = 'none';
     });
@@ -596,9 +562,7 @@ function toggleAlbum(contentId, btnId) {
   }
 }
 
-
-
-// 👇 需求3：页面加载时隐藏少于3张图的按钮
+// 👇 页面加载时隐藏少于3张图的按钮
 window.addEventListener('load', () => {
   document.querySelectorAll('.album-preview').forEach(content => {
     const boxes = content.querySelectorAll('.preview-box');
@@ -613,7 +577,7 @@ window.addEventListener('load', () => {
   });
 });
 
-// 👇 需求4：文字折叠（三角替换）
+// 👇 文字折叠（三角替换）
 function toggleText(contentId, btnId) {
   const content = document.getElementById(contentId);
   const btn = document.getElementById(btnId);
