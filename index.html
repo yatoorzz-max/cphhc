@@ -5,103 +5,101 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>你我之间约等于紫次方</title>
 <style>
-#nl-badge-frame {
-  display: none !important;
-}
+#nl-badge-frame { display: none !important; }
 
 body { 
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif; 
-  background: #ffffff; 
-  padding: 0; 
-  color: #333; 
-  margin: 0; 
-  min-height: 100vh; 
+  background: #ffffff; padding: 0; color: #333; margin: 0; min-height: 100vh; 
 }
 
 #home-page {
-  width: 100%; 
-  min-height: 100vh; 
-  padding: 30px 12px; 
-  box-sizing: border-box; 
-  
+  width: 100%; min-height: 100vh; padding: 30px 12px; box-sizing: border-box; 
   background-image: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)), url('https://t.tutu.to/img/opEu');
-  background-size: cover; 
-  background-position: center center; 
-  background-attachment: scroll; 
-  background-repeat: no-repeat;
-  border-radius: 0; 
+  background-size: cover; background-position: center center; background-attachment: scroll; background-repeat: no-repeat; border-radius: 0; 
 }
 
-  .home-avatar { text-align: center; margin-top: 30px; margin-bottom: 16px; }
-  .home-avatar img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 2px solid #eaeaea; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
-  .home-subtitle { text-align: center; font-size: 13px; color: #999999; line-height: 1.6; margin-bottom: 30px; }
-  .menu-grid { display: grid; gap: 12px; max-width: 800px; margin: 0 auto; }
-  .menu-card { background: #f8f8f8; border-radius: 16px; overflow: hidden; cursor: pointer; transition: 0.2s; display: flex; align-items: stretch; border: 1px solid #eeeeee; padding: 0; }
-  .menu-card-text { padding: 12px 16px; display: flex; flex-direction: column; justify-content: center; }
-  .menu-title { font-size: 16px; font-weight: bold; margin-bottom: 4px; color: #111111; }
-  .menu-desc { font-size: 13px; color: #737373; line-height: 1.5; }
+.home-avatar { text-align: center; margin-top: 30px; margin-bottom: 16px; }
+.home-avatar img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 2px solid #eaeaea; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+.home-subtitle { text-align: center; font-size: 13px; color: #999999; line-height: 1.6; margin-bottom: 30px; }
+.menu-grid { display: grid; gap: 12px; max-width: 800px; margin: 0 auto; }
+.menu-card { background: #f8f8f8; border-radius: 16px; overflow: hidden; cursor: pointer; transition: 0.2s; display: flex; align-items: stretch; border: 1px solid #eeeeee; padding: 0; }
+.menu-card-text { padding: 12px 16px; display: flex; flex-direction: column; justify-content: center; }
+.menu-title { font-size: 16px; font-weight: bold; margin-bottom: 4px; color: #111111; }
+.menu-desc { font-size: 13px; color: #737373; line-height: 1.5; }
 
- .detail-page { display: none; max-width: 900px; margin: 12px auto; background: #ffffff; padding: 16px; border-radius: 16px; }
-  .page-header { display: flex; align-items: flex-start; margin-bottom: 20px; cursor: pointer; }
+.detail-page { display: none; max-width: 900px; margin: 12px auto; background: #ffffff; padding: 16px; border-radius: 16px; }
+.page-header { display: flex; align-items: flex-start; margin-bottom: 20px; cursor: pointer; }
 .back-icon { font-size: 20px; color: #aaaaaa; user-select: none; font-weight: normal; transition: 0.2s; margin-right: 8px; margin-top: -1px; }
-  .back-icon:hover { color: #333; }
-  .page-title { font-size: 18px; font-weight: bold; margin: 0; padding: 0; color: #111111; }
+.back-icon:hover { color: #333; }
+.page-title { font-size: 18px; font-weight: bold; margin: 0; padding: 0; color: #111111; }
 
-  .text-box { background: transparent; border: none; border-left: 2px solid #eeeeee; border-radius: 0; padding: 4px 0 4px 20px; margin-bottom: 28px; font-size: 14px; line-height: 2.15; color: #5c5853; letter-spacing: 0.025em; overflow-wrap: anywhere; }
-  .text-box span[style*="font-weight: bold"] { color: #333333 !important; }
-  .text-list-item { background: #f8f8f8; padding: 12px 16px; border-radius: 12px; margin-bottom: 10px; cursor: pointer; border: 1px solid #eeeeee; display: flex; justify-content: space-between; align-items: center; }
-  .text-list-title { font-size: 16px; font-weight: bold; color: #111111; }
-  .text-list-desc { font-size: 13px; color: #888888; margin-top: 4px; }
-  .text-list-arrow { color: #bbbbbb; font-size: 20px; font-weight: bold; }
+.text-box { background: transparent; border: none; border-left: 2px solid #eeeeee; border-radius: 0; padding: 4px 0 4px 20px; margin-bottom: 28px; font-size: 14px; line-height: 2.15; color: #5c5853; letter-spacing: 0.025em; overflow-wrap: anywhere; }
+.text-box span[style*="font-weight: bold"] { color: #333333 !important; }
+.text-list-item { background: #f8f8f8; padding: 12px 16px; border-radius: 12px; margin-bottom: 10px; cursor: pointer; border: 1px solid #eeeeee; display: flex; justify-content: space-between; align-items: center; }
+.text-list-title { font-size: 16px; font-weight: bold; color: #111111; }
+.text-list-desc { font-size: 13px; color: #888888; margin-top: 4px; }
+.text-list-arrow { color: #bbbbbb; font-size: 20px; font-weight: bold; }
 
-  @media (max-width: 600px) { .text-box { padding: 4px 0 4px 14px; font-size: 13px; line-height: 2.1; } }
+@media (max-width: 600px) { .text-box { padding: 4px 0 4px 14px; font-size: 13px; line-height: 2.1; } }
 
-  .album-list { display: flex; flex-direction: column; gap: 16px; }
-  .album-details { width: 100%; }
-  .album-summary { cursor: pointer; list-style: none; outline: none; }
-  .album-summary::-webkit-details-marker { display: none; }
+.album-list { display: flex; flex-direction: column; gap: 16px; }
 .album-section { background: #f8f8f8; border-radius: 12px; padding: 16px; padding-bottom: 0; border: 1px solid #eeeeee; overflow: hidden; }
 .album-header { font-size: 16px; font-weight: bold; color: #111111; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; padding-right: 0; }
-/* 👇 需求4：图片贴近外边框，图片之间留 4px 缝隙，取消圆角 */
+
+/* 👇 需求2：外框改成长方形（3:4），图片贴边无缝 */
 .album-preview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 0 -16px; }
-  .preview-box { position: relative; aspect-ratio: 1; overflow: hidden; cursor: pointer; background: #ffffff; }
-  .preview-box img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-  .preview-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); color: #fff; display: flex; justify-content: center; align-items: center; font-size: 22px; font-weight: bold; pointer-events: none; }
+.preview-box { position: relative; aspect-ratio: 3 / 4; overflow: hidden; cursor: pointer; background: #ffffff; }
+.preview-box img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 
-  /* 👇 需求5：文字单行省略样式 */
-  .text-clamp {
-    display: -webkit-box;
-    -webkit-line-clamp: 1; /* 限制显示1行 */
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    font-size: 12px; color: #888888; line-height: 1.6; padding-top: 2px; font-weight: normal;
-  }
-  .text-clamp.expanded {
-    display: block;
-    -webkit-line-clamp: unset;
-    overflow: visible;
-  }
+/* 👇 需求4：文字省略 + 绝对定位的紫色三角 */
+.text-container {
+  position: relative;
+  font-size: 12px; color: #888888; line-height: 1.6; padding-top: 2px; font-weight: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  padding-right: 16px; /* 给三角形留位置 */
+}
+.text-container.expanded {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  padding-right: 0;
+}
+.text-toggle-btn {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  color: #b580f0; /* 紫色 */
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  background: #f8f8f8; /* 用灰色背景遮住原本的省略号 */
+  padding: 0 2px;
+  line-height: 1;
+}
 
-  /* 👇 需求1&2：灯箱与顶栏对齐、避开搜索栏 */
-  #lightbox { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: none; z-index: 9999; touch-action: none; overscroll-behavior: contain; overflow: hidden; }
-  #lightbox-track { display: flex; width: 100%; height: 100vh; will-change: transform; position: absolute; top: 0; left: 0; z-index: 1; }
-  .lightbox-slide { width: 100%; height: 100vh; display: flex; align-items: center; justify-content: center; box-sizing: border-box; flex: 0 0 100%; padding: 40px 0 60px 0; }
-  .lightbox-slide img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 0; transform-origin: center center; cursor: grab; user-select: none; -webkit-user-drag: none; pointer-events: auto; transform: translateZ(0); backface-visibility: hidden; }
-  
-  #lightbox-top-bar { position: absolute; top: 0; left: 0; width: 100%; height: 60px; display: flex; justify-content: space-between; align-items: center; padding: 0 15px; box-sizing: border-box; z-index: 10; pointer-events: none; }
-  #lightbox-counter { color: white; font-size: 16px; font-weight: bold; letter-spacing: 2px; }
-  .lightbox-controls { display: flex; align-items: center; gap: 15px; pointer-events: auto; }
-  #lightbox-grid-btn { display: flex; align-items: center; justify-content: center; color: white; cursor: pointer; user-select: none; }
-  #lightbox-grid-btn svg { width: 22px; height: 22px; fill: white; }
-  #lightbox-close { color: white; font-size: 24px; cursor: pointer; user-select: none; line-height: 1; padding: 10px; margin-right: -5px; }
+/* 灯箱样式 */
+#lightbox { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); display: none; z-index: 99999; touch-action: none; overscroll-behavior: contain; overflow: hidden; }
+#lightbox-track { display: flex; width: 100%; height: 100vh; will-change: transform; position: absolute; top: 0; left: 0; z-index: 1; }
+.lightbox-slide { width: 100%; height: 100vh; display: flex; align-items: center; justify-content: center; box-sizing: border-box; flex: 0 0 100%; padding: 40px 0 60px 0; }
+.lightbox-slide img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 0; transform-origin: center center; cursor: grab; user-select: none; -webkit-user-drag: none; pointer-events: auto; transform: translateZ(0); backface-visibility: hidden; }
 
-  #lightbox-grid-view { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 20; display: none; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 60px 20px 20px; overflow-y: auto; align-content: start; }
-  #lightbox-grid-view.active { display: grid; }
-  #lightbox-grid-view img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 4px; cursor: pointer; opacity: 0.5; transition: 0.2s; border: 2px solid transparent; }
-  #lightbox-grid-view img.active { opacity: 1; border-color: #fff; }
-  #lightbox-grid-view img:hover { opacity: 0.9; }
+#lightbox-top-bar { position: absolute; top: 0; left: 0; width: 100%; height: 60px; display: flex; justify-content: space-between; align-items: center; padding: 0 15px; box-sizing: border-box; z-index: 10; pointer-events: none; }
+#lightbox-counter { color: white; font-size: 16px; font-weight: bold; letter-spacing: 2px; }
+.lightbox-controls { display: flex; align-items: center; gap: 15px; pointer-events: auto; }
+#lightbox-grid-btn { display: flex; align-items: center; justify-content: center; color: white; cursor: pointer; user-select: none; }
+#lightbox-grid-btn svg { width: 22px; height: 22px; fill: white; }
+#lightbox-close { color: white; font-size: 24px; cursor: pointer; user-select: none; line-height: 1; padding: 10px; margin-right: -5px; }
 
-  #lightbox-thumbnails { position: absolute; bottom: 20px; left: 0; width: 100%; display: flex; justify-content: center; gap: 8px; z-index: 10; padding: 0 20px; overflow-x: auto; pointer-events: auto; align-items: center; }
+#lightbox-grid-view { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 20; display: none; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 60px 20px 20px; overflow-y: auto; align-content: start; }
+#lightbox-grid-view.active { display: grid; }
+#lightbox-grid-view img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 4px; cursor: pointer; opacity: 0.5; transition: 0.2s; border: 2px solid transparent; }
+#lightbox-grid-view img.active { opacity: 1; border-color: #fff; }
+#lightbox-grid-view img:hover { opacity: 0.9; }
+
+#lightbox-thumbnails { position: absolute; bottom: 20px; left: 0; width: 100%; display: flex; justify-content: center; gap: 8px; z-index: 10; padding: 0 20px; overflow-x: auto; pointer-events: auto; align-items: center; }
 </style>
 </head>
 <body>
@@ -152,85 +150,38 @@ body {
   <p style="font-size: 14px; color: #888888; margin-bottom: 16px;">前后顺序有意义＝想看哪套衣服程度<br>
 如诺您对故事有个人偏爱，可以完全不用看顺序随意绘制与解读，我相当爱看这个。<br>
   
-  <div class="album-list">
-  
+ <!-- 相册 1 -->
 <div class="album-section">
-      <div class="album-details">
-        
-<div class="album-header" style="display: block;">
-  <div style="font-size: 16px; font-weight: bold; color: #111111; margin-bottom: 6px;">▼-那最初的构成你我的缘点-</div>
-  
-  <!-- 👇 需求5：应用单行省略 -->
-  <div id="text-content-1" class="text-clamp">
-        四月一日一期×狭雾有江<br>※无浪漫倾向 左右无意义<br>
-    ※可以当作同人般随意解读/绘制🥢🥢
-   （短发简称为A，长发简称为B）<br><br>
-    骗子 A 与逃亡者 B。两人被卷入了一场游戏。在游戏途中，B 发现 A 正是曾经骗走自己钱财的那个骗子。于是，两人展开了一场带着些许讽刺意味的“愉快”对话。<br><br>
-    后续在游戏过程中，两人几乎总是一起行动。不过，其实是A单方面缠着 B 。<br><br>
-    最后，B 在游戏中被 A 杀死。A 成功逃出了游戏，但他的精神却永远被困在了游戏之中。 ——END
-  </div>
-  
-  <div id="text-btn-1" style="font-size: 12px; color: #bbbbbb; cursor: pointer; margin-top: 6px; display: inline-block; -webkit-tap-highlight-color: transparent;" onclick="toggleText('text-content-1', 'text-btn-1')">
-    [ 展开 ▼ ]
-  </div>
-</div>
-        <!-- 图片区域 -->
-        <div class="album-preview" id="content-1" style="margin-top: 12px;">
-        
-<div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/Bv2K', this)"><img src="https://t.tutu.to/img/Bv2K" alt="1000072352.jpg"></div>
-          
-<div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/TcjV', this)"><img src="https://t.tutu.to/img/TcjV" alt="1000070607.jpg"></div>
-          
-<div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/5caK', this)"><img src="https://t.tutu.to/img/5caK" alt="1000068405.jpg"></div>
-          
-<div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/1dem', this)"><img src="https://t.tutu.to/img/1dem" alt="1000070827.jpg"></div>
-          
-<div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/1fSt', this)"><img src="https://t.tutu.to/img/1fSt" alt="1000069705.jpg"></div>
-          
-<div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/7VnT', this)"><img src="https://t.tutu.to/img/7VnT" alt="1000072194.jpg"></div>
-          
-<div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/Hvbk', this)"><img src="https://t.tutu.to/img/Hvbk" alt="1000068247.jpg"></div>
-          
-<div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/jbG0', this)"><img src="https://t.tutu.to/img/jbG0" alt="1000068227.jpg"></div>
-          
-<div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/aSUZ', this)"><img src="https://t.tutu.to/img/aSUZ" alt="1000068042.jpg"></div>
-          
-<div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/ATDY', this)"><img src="https://t.tutu.to/img/ATDY" alt="1000071005.jpg"></div>
-<div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/FpTw', this)"><img src="https://t.tutu.to/img/FpTw" alt="1000071977.jpg"></div>
-<div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/VJjl', this)"><img src="https://t.tutu.to/img/VJjl" alt="1000071007.jpg"></div>
-
-        </div>
-
-        <!-- 底部开关按钮 -->
-        <div id="btn-1" style="text-align: center; font-size: 12px; color: #aaaaaa; margin: 16px; padding-top: 12px; border-top: 1px dashed #dddddd; cursor: pointer; -webkit-tap-highlight-color: transparent;" onclick="toggleAlbum('content-1', 'btn-1')">
-  ▼展开🐭
-</div>
-      </div>
+  <div class="album-header" style="display: block;">
+    <div style="font-size: 16px; font-weight: bold; color: #111111; margin-bottom: 6px;">▼-那最初的构成你我的缘点-</div>
+    
+    <!-- 👇 紫色三角现在嵌在文字最后面 -->
+    <div class="text-container" id="text-content-1">
+      四月一日一期×狭雾有江<br>※无浪漫倾向 左右无意义<br>※可以当作同人般随意解读/绘制🥢🥢<br>（短发简称为A，长发简称为B）<br><br>骗子 A 与逃亡者 B。两人被卷入了一场游戏。在游戏途中，B 发现 A 正是曾经骗走自己钱财的那个骗子。于是，两人展开了一场带着些许讽刺意味的“愉快”对话。<br><br>后续在游戏过程中，两人几乎总是一起行动。不过，其实是A单方面缠着 B 。<br><br>最后，B 在游戏中被 A 杀死。A 成功逃出了游戏，但他的精神却永远被困在了游戏之中。 ——END
+      <span class="text-toggle-btn" id="text-btn-1" onclick="toggleText('text-content-1', 'text-btn-1')">▼</span>
     </div>
+  </div>
 
-    <!-- 相册 2：服设参考 -->
-    <div class="album-section">
-      <div class="album-details">
-        <div class="album-header">
-          <span>▼ 服设参考
-            <span style="font-size: 12px; color: #888888; line-height: 1.6; padding-top: 2px; display: block; font-weight: normal;">这里怎么裂开了雾草算了不管了</span>
-          </span>
-        </div>
+  <div class="album-preview" id="content-1" style="margin-top: 12px;">
+    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/Bv2K', this)"><img src="https://t.tutu.to/img/Bv2K"></div>
+    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/TcjV', this)"><img src="https://t.tutu.to/img/TcjV"></div>
+    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/5caK', this)"><img src="https://t.tutu.to/img/5caK"></div>
+    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/1dem', this)"><img src="https://t.tutu.to/img/1dem"></div>
+    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/1fSt', this)"><img src="https://t.tutu.to/img/1fSt"></div>
+    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/7VnT', this)"><img src="https://t.tutu.to/img/7VnT"></div>
+    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/Hvbk', this)"><img src="https://t.tutu.to/img/Hvbk"></div>
+    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/jbG0', this)"><img src="https://t.tutu.to/img/jbG0"></div>
+    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/aSUZ', this)"><img src="https://t.tutu.to/img/aSUZ"></div>
+    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/ATDY', this)"><img src="https://t.tutu.to/img/ATDY"></div>
+    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/FpTw', this)"><img src="https://t.tutu.to/img/FpTw"></div>
+    <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/VJjl', this)"><img src="https://t.tutu.to/img/VJjl"></div>
+  </div>
 
-        <!-- 👇 需求3：补上了 album-preview 外壳，现在完美九宫格了 -->
-        <div class="album-preview" id="content-2" style="margin-top: 12px;">
-          <div class="preview-box" onclick="openLightbox('images/IMG_2845.PNG', this)"><img src="images/IMG_2845.PNG"></div>
-          <div class="preview-box" onclick="openLightbox('images/IMG_2653.PNG', this)"><img src="images/IMG_2653.PNG"></div>
-          <div class="preview-box" onclick="openLightbox('images/Image_1794784584944_715.png', this)"><img src="images/Image_1794784584944_715.png"></div>
-          <div class="preview-box" onclick="openLightbox('images/IMG_2792.PNG', this)"><img src="images/IMG_2792.PNG"></div>
-          <div class="preview-box" onclick="openLightbox('images/IMG_2797.PNG', this)"><img src="images/IMG_2797.PNG"></div>
-          <div class="preview-box" onclick="openLightbox('images/Image_1790545258138_246.png', this)"><img src="images/Image_1790545258138_246.png"></div>
-        </div>
-
-        <div id="btn-2" style="text-align: center; font-size: 12px; color: #aaaaaa; margin-top: 16px; padding-top: 12px; border-top: 1px dashed #dddddd; cursor: pointer; -webkit-tap-highlight-color: transparent;" onclick="toggleAlbum('content-2', 'btn-2')">
-  ▼展开🐭
+  <!-- 底部开关（还是保留这个，因为图片超过3张） -->
+  <div id="btn-1" style="text-align: center; font-size: 12px; color: #aaaaaa; margin: 16px; padding-top: 12px; border-top: 1px dashed #dddddd; cursor: pointer; -webkit-tap-highlight-color: transparent;" onclick="toggleAlbum('content-1', 'btn-1')">
+    ▼展开🐭
+  </div>
 </div>
-      </div>
     </div>
 
   </div> 
@@ -645,29 +596,34 @@ function toggleAlbum(contentId, btnId) {
   }
 }
 
-// 页面加载时，自动把超过 3 张的图隐藏起来
+
+
+// 👇 需求3：页面加载时隐藏少于3张图的按钮
 window.addEventListener('load', () => {
   document.querySelectorAll('.album-preview').forEach(content => {
     const boxes = content.querySelectorAll('.preview-box');
+    const btn = content.nextElementSibling;
+    
     if (boxes.length > 3) {
-      for (let i = 3; i < boxes.length; i++) {
-        boxes[i].style.display = 'none';
-      }
+      for (let i = 3; i < boxes.length; i++) boxes[i].style.display = 'none';
+      if (btn) btn.style.display = 'block';
+    } else {
+      if (btn) btn.style.display = 'none';
     }
   });
 });
 
-/* ===== 文字折叠 ===== */
+// 👇 需求4：文字折叠（三角替换）
 function toggleText(contentId, btnId) {
   const content = document.getElementById(contentId);
   const btn = document.getElementById(btnId);
   
   if (content.classList.contains('expanded')) {
     content.classList.remove('expanded');
-    btn.innerText = '[ 展开 ▼ ]';
+    btn.innerText = '▼';
   } else {
     content.classList.add('expanded');
-    btn.innerText = '[ 收起 ▲ ]';
+    btn.innerText = '▲';
   }
 }
 </script>
