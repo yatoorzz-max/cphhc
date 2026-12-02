@@ -24,14 +24,10 @@ body {
   padding: 30px 12px; 
   box-sizing: border-box; 
   
-background-image: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)), url('https://t.tutu.to/img/opEu');
-
+  background-image: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)), url('https://t.tutu.to/img/opEu');
   background-size: cover; 
- 
   background-position: center center; 
-  
   background-attachment: scroll; 
-  
   background-repeat: no-repeat;
   border-radius: 0; 
 }
@@ -67,32 +63,38 @@ background-image: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255,
   .album-section { background: #f8f8f8; border-radius: 12px; padding: 16px; border: 1px solid #eeeeee; }
   .album-header { font-size: 16px; font-weight: bold; color: #111111; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
   .album-count { font-size: 13px; color: #888888; font-weight: normal; }
-  .album-preview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .preview-box { position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden; cursor: pointer; background: #ffffff; }
+    /* 👇 需求4：图片无缝贴边（去掉了 gap 和 圆角） */
+  .album-preview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .preview-box { position: relative; aspect-ratio: 1; overflow: hidden; cursor: pointer; background: #ffffff; }
   .preview-box img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
   .preview-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); color: #fff; display: flex; justify-content: center; align-items: center; font-size: 22px; font-weight: bold; pointer-events: none; }
 
-  #lightbox { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: none; z-index: 9999; touch-action: none; overscroll-behavior: contain; overflow: hidden; }
-#lightbox-track { display: flex; width: 100%; height: 100vh; will-change: transform; position: absolute; top: 0; left: 0; z-index: 1; }
-.lightbox-slide { width: 100%; height: 100vh; display: flex; align-items: center; justify-content: center; box-sizing: border-box; flex: 0 0 100%; padding: 60px 20px 80px 20px; }
-.lightbox-slide img { 
-  width: auto; height: auto; 
-  max-width: 100%; max-height: 100%; 
-    object-fit: contain; border-radius: 0; 
-    transform-origin: center center; cursor: grab; 
-    user-select: none; -webkit-user-drag: none; 
-    pointer-events: auto;
-    /* 下面两行是防糊神器：强制启用硬件高清渲染 */
-    transform: translateZ(0); 
-    backface-visibility: hidden;
+  /* 👇 需求5：文字单行省略样式 */
+  .text-clamp {
+    display: -webkit-box;
+    -webkit-line-clamp: 1; /* 限制显示1行 */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 12px; color: #888888; line-height: 1.6; padding-top: 2px; font-weight: normal;
   }
+  .text-clamp.expanded {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+  }
+
+  /* 👇 需求1&2：灯箱与顶栏对齐、避开搜索栏 */
+  #lightbox { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: none; z-index: 9999; touch-action: none; overscroll-behavior: contain; overflow: hidden; }
+  #lightbox-track { display: flex; width: 100%; height: 100vh; will-change: transform; position: absolute; top: 0; left: 0; z-index: 1; }
+  .lightbox-slide { width: 100%; height: 100vh; display: flex; align-items: flex-start; justify-content: center; box-sizing: border-box; flex: 0 0 100%; padding: 15vh 0 10vh 0; }
+  .lightbox-slide img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 0; transform-origin: center center; cursor: grab; user-select: none; -webkit-user-drag: none; pointer-events: auto; transform: translateZ(0); backface-visibility: hidden; }
   
-  #lightbox-top-bar { position: absolute; top: 0; left: 0; width: 100%; height: 60px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; z-index: 10; pointer-events: none; }
+  #lightbox-top-bar { position: absolute; top: 0; left: 0; width: 100%; height: 60px; display: flex; justify-content: space-between; align-items: center; padding: 0 15px; box-sizing: border-box; z-index: 10; pointer-events: none; }
   #lightbox-counter { color: white; font-size: 16px; font-weight: bold; letter-spacing: 2px; }
   .lightbox-controls { display: flex; align-items: center; gap: 15px; pointer-events: auto; }
   #lightbox-grid-btn { display: flex; align-items: center; justify-content: center; color: white; cursor: pointer; user-select: none; }
   #lightbox-grid-btn svg { width: 22px; height: 22px; fill: white; }
-  #lightbox-close { color: white; font-size: 24px; cursor: pointer; user-select: none; line-height: 1; }
+  #lightbox-close { color: white; font-size: 24px; cursor: pointer; user-select: none; line-height: 1; padding: 10px; margin-right: -5px; }
 
   #lightbox-grid-view { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 20; display: none; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 60px 20px 20px; overflow-y: auto; align-content: start; }
   #lightbox-grid-view.active { display: grid; }
@@ -103,7 +105,6 @@ background-image: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255,
   #lightbox-thumbnails { position: absolute; bottom: 20px; left: 0; width: 100%; display: flex; justify-content: center; gap: 8px; z-index: 10; padding: 0 20px; overflow-x: auto; pointer-events: auto; align-items: center; }
 </style>
 </head>
-
 <body>
 <!-- ===========首页=============== -->
 <div id="home-page">
@@ -160,7 +161,8 @@ background-image: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255,
 <div class="album-header" style="display: block;">
   <div style="font-size: 16px; font-weight: bold; color: #111111; margin-bottom: 6px;">▼-那最初的构成你我的缘点-</div>
   
-  <div id="text-content-1" style="font-size: 12px; color: #888888; line-height: 1.6; padding-top: 2px; font-weight: normal; max-height: 40px; overflow: hidden; transition: max-height 0.3s ease;">
+  <!-- 👇 需求5：应用单行省略 -->
+  <div id="text-content-1" class="text-clamp">
         四月一日一期×狭雾有江<br>※无浪漫倾向 左右无意义<br>
     ※可以当作同人般随意解读/绘制🥢🥢
    （短发简称为A，长发简称为B）<br><br>
@@ -173,7 +175,6 @@ background-image: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255,
     [ 展开 ▼ ]
   </div>
 </div>
-
         <!-- 图片区域 -->
         <div class="album-preview" id="content-1" style="margin-top: 12px;">
         
@@ -199,7 +200,6 @@ background-image: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255,
 <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/FpTw', this)"><img src="https://t.tutu.to/img/FpTw" alt="1000071977.jpg"></div>
 <div class="preview-box" onclick="openLightbox('https://t.tutu.to/img/VJjl', this)"><img src="https://t.tutu.to/img/VJjl" alt="1000071007.jpg"></div>
 
-          
         </div>
 
         <!-- 底部开关按钮 -->
@@ -218,17 +218,15 @@ background-image: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255,
           </span>
         </div>
 
-        <div class="preview-box" onclick="openLightbox('images/IMG_2845.PNG', this)"><img src="images/IMG_2845.PNG"></div>
-        
-        <div class="preview-box" onclick="openLightbox('images/IMG_2653.PNG', this)"><img src="images/IMG_2653.PNG"></div>
-        
-        <div class="preview-box" onclick="openLightbox('images/Image_1794784584944_715.png', this)"><img src="images/Image_1794784584944_715.png"></div>
-        
-        <div class="preview-box" onclick="openLightbox('images/IMG_2792.PNG', this)"><img src="images/IMG_2792.PNG"></div>
-        
-        <div class="preview-box" onclick="openLightbox('images/IMG_2797.PNG', this)"><img src="images/IMG_2797.PNG"></div>
-        
-        <div class="preview-box" onclick="openLightbox('images/Image_1790545258138_246.png', this)"><img src="images/Image_1790545258138_246.png"></div>
+        <!-- 👇 需求3：补上了 album-preview 外壳，现在完美九宫格了 -->
+        <div class="album-preview" id="content-2" style="margin-top: 12px;">
+          <div class="preview-box" onclick="openLightbox('images/IMG_2845.PNG', this)"><img src="images/IMG_2845.PNG"></div>
+          <div class="preview-box" onclick="openLightbox('images/IMG_2653.PNG', this)"><img src="images/IMG_2653.PNG"></div>
+          <div class="preview-box" onclick="openLightbox('images/Image_1794784584944_715.png', this)"><img src="images/Image_1794784584944_715.png"></div>
+          <div class="preview-box" onclick="openLightbox('images/IMG_2792.PNG', this)"><img src="images/IMG_2792.PNG"></div>
+          <div class="preview-box" onclick="openLightbox('images/IMG_2797.PNG', this)"><img src="images/IMG_2797.PNG"></div>
+          <div class="preview-box" onclick="openLightbox('images/Image_1790545258138_246.png', this)"><img src="images/Image_1790545258138_246.png"></div>
+        </div>
 
         <div id="btn-2" style="text-align: center; font-size: 12px; color: #aaaaaa; margin-top: 16px; padding-top: 12px; border-top: 1px dashed #dddddd; cursor: pointer; -webkit-tap-highlight-color: transparent;" onclick="toggleAlbum('content-2', 'btn-2')">
   ▼展开🐭
@@ -257,7 +255,6 @@ background-image: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255,
   
   <div class="text-list-item" onclick="showPage('text-detail-4')"><div><div class="text-list-title">主线故事</div><div class="text-list-desc">还会回到那里吗？你我的身边。</div></div><div class="text-list-arrow">›</div></div>
 </div> 
-
 <!-- 文字子详情页 -->
 <div id="text-detail-1" class="detail-page">
   <div class="page-header" onclick="showPage('text-page')">
@@ -330,7 +327,6 @@ background-image: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255,
   <div id="lightbox-thumbnails"></div>
   <div id="lightbox-grid-view"></div>
 </div>
-
 <script>
 const allPages = ['home-page', 'gallery-page', 'text-page', 'text-detail-1', 'text-detail-2', 'text-detail-3', 'text-detail-4'];
 let currentAlbum = [], currentIndex = 0;
@@ -393,6 +389,7 @@ window.onpopstate = function (event) {
     document.getElementById('home-page').style.display = 'block';
   }
 };
+
 function openLightbox(src, element) {
   let galleryContainer = element.closest('.album-preview') || element.closest('.album-list');
   const allImages = Array.from(galleryContainer.querySelectorAll('img'));
@@ -482,7 +479,6 @@ function updateLightbox(animate = false) {
     });
   }
 }
-
 function toggleGridView() {
   gridViewOpen = !gridViewOpen;
   if (gridViewOpen) {
@@ -501,6 +497,14 @@ function toggleGridView() {
 }
 
 gridViewEl.addEventListener('click', (e) => { if (e.target === gridViewEl) toggleGridView(); });
+
+/* ===== 需求1：点击空白处退出灯箱 ===== */
+lb.addEventListener('click', e => {
+  if (e.target === lb || (e.target.classList.contains('lightbox-slide'))) {
+    if (!isDragging) closeLightbox();
+  }
+});
+
 lb.addEventListener('pointerdown', e => {
   if (!lightboxOpen || e.target.closest('#lightbox-thumbnails') || e.target.closest('#lightbox-top-bar') || e.target.closest('#lightbox-grid-view')) return;
   e.preventDefault();
@@ -659,13 +663,11 @@ function toggleText(contentId, btnId) {
   const content = document.getElementById(contentId);
   const btn = document.getElementById(btnId);
   
-  // 直接判断按钮现在的文字，如果写着收起，就收起来
-  if (btn.innerText.includes('收起')) {
-    content.style.maxHeight = '40px';
+  if (content.classList.contains('expanded')) {
+    content.classList.remove('expanded');
     btn.innerText = '[ 展开 ▼ ]';
   } else {
-    // 否则就展开，给 2000px 足够容纳所有字
-    content.style.maxHeight = '2000px';
+    content.classList.add('expanded');
     btn.innerText = '[ 收起 ▲ ]';
   }
 }
